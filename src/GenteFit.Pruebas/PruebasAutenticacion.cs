@@ -59,8 +59,8 @@ public class PruebasAutenticacion
 
         context.Usuarios.Add(new Usuario
         {
-            NombreUsuario = "robert",
-            Email = "robert@gentefit.test",
+            NombreUsuario = "laura",
+            Email = "laura@gentefit.test",
             HashContrasena = ServicioAutenticacion.CrearHashContrasena("GenteFit123"),
             Rol = Rol.ADMINISTRADOR,
             Activo = true
@@ -70,10 +70,10 @@ public class PruebasAutenticacion
 
         var servicio = new ServicioAutenticacion(context);
 
-        var resultado = servicio.IniciarSesion("robert", "GenteFit123");
+        var resultado = servicio.IniciarSesion("laura", "GenteFit123");
 
         Assert.NotNull(resultado);
-        Assert.Equal("robert", resultado.NombreUsuario);
+        Assert.Equal("laura", resultado.NombreUsuario);
     }
 
     [Fact]
@@ -83,8 +83,8 @@ public class PruebasAutenticacion
 
         context.Usuarios.Add(new Usuario
         {
-            NombreUsuario = "robert",
-            Email = "robert@gentefit.test",
+            NombreUsuario = "laura",
+            Email = "laura@gentefit.test",
             HashContrasena = ServicioAutenticacion.CrearHashContrasena("GenteFit123"),
             Rol = Rol.ADMINISTRADOR,
             Activo = true
@@ -94,7 +94,7 @@ public class PruebasAutenticacion
 
         var servicio = new ServicioAutenticacion(context);
 
-        var resultado = servicio.IniciarSesion("ROBERT@GENTEFIT.TEST", "GenteFit123");
+        var resultado = servicio.IniciarSesion("LAURA@GENTEFIT.TEST", "GenteFit123");
 
         Assert.NotNull(resultado);
     }
@@ -106,8 +106,8 @@ public class PruebasAutenticacion
 
         context.Usuarios.Add(new Usuario
         {
-            NombreUsuario = "robert",
-            Email = "robert@gentefit.test",
+            NombreUsuario = "laura",
+            Email = "laura@gentefit.test",
             HashContrasena = ServicioAutenticacion.CrearHashContrasena("GenteFit123"),
             Rol = Rol.ADMINISTRADOR,
             Activo = true
@@ -117,7 +117,7 @@ public class PruebasAutenticacion
 
         var servicio = new ServicioAutenticacion(context);
 
-        Assert.Null(servicio.IniciarSesion("robert", "Incorrecta123"));
+        Assert.Null(servicio.IniciarSesion("laura", "Incorrecta123"));
     }
 
     [Fact]
@@ -127,8 +127,8 @@ public class PruebasAutenticacion
 
         context.Usuarios.Add(new Usuario
         {
-            NombreUsuario = "robert",
-            Email = "robert@gentefit.test",
+            NombreUsuario = "laura",
+            Email = "laura@gentefit.test",
             HashContrasena = ServicioAutenticacion.CrearHashContrasena("GenteFit123"),
             Rol = Rol.ADMINISTRADOR,
             Activo = false
@@ -138,6 +138,6 @@ public class PruebasAutenticacion
 
         var servicio = new ServicioAutenticacion(context);
 
-        Assert.Null(servicio.IniciarSesion("robert", "GenteFit123"));
+        Assert.Null(servicio.IniciarSesion("laura", "GenteFit123"));
     }
 }
