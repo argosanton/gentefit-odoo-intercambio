@@ -1,0 +1,48 @@
+using Microsoft.Data.SqlClient;
+using Microsoft.EntityFrameworkCore;
+
+namespace GenteFit.Datos;
+
+// El DbContext de EF Core: una propiedad por tabla. La configuración de cada tabla está en Configuracion/ (Fluent API),
+// así las entidades quedan limpias, sin atributos.
+public class GenteFitContext : DbContext
+{
+    public GenteFitContext() { }
+    public GenteFitContext(DbContextOptions<GenteFitContext> options) : base(options) { }
+
+    public DbSet<Usuario> Usuarios => Set<Usuario>();
+    public DbSet<Cliente> Clientes => Set<Cliente>();
+    public DbSet<Actividad> Actividades => Set<Actividad>();
+    public DbSet<Monitor> Monitores => Set<Monitor>();
+    public DbSet<Sala> Salas => Set<Sala>();
+    public DbSet<Sesion> Sesiones => Set<Sesion>();
+    public DbSet<Reserva> Reservas => Set<Reserva>();
+    public DbSet<LoteIntercambio> Lotes => Set<LoteIntercambio>();
+
+    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+    {
+        if (!optionsBuilder.IsConfigured)
+        {
+            // GENTEFIT_BD o LocalDB; en Windows ARM se busca sola la dirección de LocalDB.
+            optionsBuilder.UseSqlServer(CadenaConexion.Obtener());
+        }
+        // Nombres de columnas en snake_case (fecha_hora_inicio) para que coincidan con el diagrama entidad-relación del diseño.
+        optionsBuilder.UseSnakeCaseNamingConvention();
+    }
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder) =>
+        modelBuilder.ApplyConfigurationsFromAssembly(typeof(GenteFitContext).Assembly);
+
+    // Todos los guardados pasan por aquí: los errores de SQL Server salen traducidos
+    public override int SaveChanges(bool acceptAllChangesOnSuccess)
+    {
+        try
+        {
+            return base.SaveChanges(acceptAllChangesOnSuccess);
+        }
+        catch (DbUpdateException ex) when (ex.InnerException is SqlException sql)
+        {
+            throw TraductorErroresSql.Traducir(sql, ex);
+        }
+    }
+}

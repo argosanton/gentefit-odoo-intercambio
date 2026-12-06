@@ -1,0 +1,22 @@
+@model GenteFit.Datos.LoteIntercambio
+@{
+    ViewData["Title"] = "Cargar un lote en Odoo";
+    var que = Model.Tipo == GenteFit.Datos.TipoLote.CLIENTES ? "clientes" : "actividades";
+    var destino = Model.Tipo == GenteFit.Datos.TipoLote.CLIENTES
+        ? "Contactos (el DNI va en «Referencia»)"
+        : "Ventas › Productos, como servicios (el código GF-ACT va en «Referencia interna»)";
+}
+<h1>Cargar un lote en Odoo</h1>
+
+<div class="card" style="max-width: 46rem"><div class="card-body">
+    <p class="fs-5 mb-2">Vas a cargar <strong>@Model.NumRegistros @que</strong> del lote <strong>@Model.Codigo</strong> en Odoo.</p>
+    <ul class="text-muted">
+        <li>Destino: @destino.</li>
+        <li>Lo que no existe se crea y lo que ya existe se actualiza; no se borra nada.</li>
+        <li>Fichero: <code>xml/@Model.RutaFichero</code>, generado el @Model.FechaGeneracion.ToString("dd/MM/yyyy 'a las' HH:mm").</li>
+    </ul>
+    <form asp-action="Cargar" asp-route-id="@Model.Codigo" method="post" class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Sí, cargar en Odoo</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+    </form>
+</div></div>

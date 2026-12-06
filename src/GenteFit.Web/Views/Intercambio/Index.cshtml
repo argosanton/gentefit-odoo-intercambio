@@ -1,0 +1,138 @@
+@model GenteFit.Web.Models.IntercambioViewModel
+@{
+    ViewData["Title"] = "Intercambio con Odoo";
+    var r = Model.Resultado;
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-1">
+    <h1 class="mb-0">Intercambio con Odoo</h1>
+    <div class="d-flex gap-2">
+        <form asp-action="Probar" method="post">
+            <button type="submit" class="btn btn-outline-primary">Probar la conexión</button>
+        </form>
+        <a asp-action="Parametros" class="btn btn-outline-secondary">Parámetros de conexión</a>
+    </div>
+</div>
+<p class="text-muted mb-3">
+    Clientes y actividades de la aplicación ↔ Odoo, con ficheros XML y los scripts de Python del intercambio.
+</p>
+
+@if (Model.Conexion.Ok)
+{
+    <div class="alert alert-light border d-flex align-items-center gap-2 py-2" role="status">
+        <span class="badge text-bg-success">Conectado</span> <span>@Model.Conexion.Conexion()</span>
+    </div>
+}
+else
+{
+    <div class="alert alert-light border d-flex align-items-center gap-2 py-2" role="status">
+        <span class="badge text-bg-danger">Sin conexión</span> <span>@Model.Conexion.Error</span>
+    </div>
+}
+
+@if (r != null)
+{
+    <div class="alert alert-@r.Estilo" role="alert" id="resultado">
+        <div class="fw-semibold">@r.Titulo</div>
+        @if (!string.IsNullOrEmpty(r.Subtitulo))
+        {
+            <div class="small text-muted">@r.Subtitulo</div>
+        }
+        <div>@r.Resumen</div>
+        @if (r.Detalles.Count > 0)
+        {
+            <ul class="mb-0 mt-2 small">
+                @foreach (var d in r.Detalles)
+                {
+                    <li>@d</li>
+                }
+            </ul>
+        }
+    </div>
+}
+
+<div class="row g-3">
+    <!-- 1. Exportar -->
+    <div class="col-12 col-lg-6">
+        <div class="card h-100"><div class="card-body">
+            <h2 class="h5"><span class="badge rounded-pill text-bg-primary me-2">1</span>Exportar desde la aplicación</h2>
+            <p class="text-muted small">Genera un lote en <code>xml/salida</code> y lo registra en el historial.</p>
+            <div class="d-flex flex-wrap gap-2">
+                <form asp-action="ExportarClientes" method="post">
+                    <button type="submit" class="btn btn-primary">Exportar clientes</button>
+                </form>
+                <form asp-action="ExportarActividades" method="post">
+                    <button type="submit" class="btn btn-primary">Exportar actividades</button>
+                </form>
+            </div>
+        </div></div>
+    </div>
+
+    <!-- 3 y 4. Vuelta -->
+    <div class="col-12 col-lg-6">
+        <div class="card h-100"><div class="card-body">
+            <h2 class="h5"><span class="badge rounded-pill text-bg-primary me-2">3</span>Traer los clientes de Odoo</h2>
+            <p class="text-muted small">Crea <code>xml/entrada/clientes_odoo.xml</code> con las personas de Odoo que tienen el DNI en «Referencia».</p>
+            <form asp-action="Traer" method="post" class="mb-3">
+                <button type="submit" class="btn btn-primary">Traer clientes de Odoo</button>
+            </form>
+
+            <h2 class="h5"><span class="badge rounded-pill text-bg-primary me-2">4</span>Importar en la aplicación</h2>
+            <form asp-action="Importar" method="post" class="d-flex flex-wrap gap-2 align-items-center">
+                <label for="fichero" class="visually-hidden">Fichero de xml/entrada</label>
+                <select id="fichero" name="fichero" class="form-select w-auto">
+                    @foreach (var f in Model.FicherosEntrada)
+                    {
+                        var elegido = f == (r?.FicheroSugerido ?? "clientes_odoo.xml");
+                        <option value="@f" selected="@elegido">@f</option>
+                    }
+                </select>
+                <button type="submit" class="btn btn-primary">Importar clientes</button>
+            </form>
+        </div></div>
+    </div>
+</div>
+
+<!-- 2. Lotes -->
+<div class="card mt-3"><div class="card-body">
+    <h2 class="h5"><span class="badge rounded-pill text-bg-primary me-2">2</span>Lotes exportados</h2>
+    <p class="text-muted small">Elige el lote que quieres cargar en Odoo. Cargar dos veces el mismo lote no duplica nada: lo que ya existe se actualiza.</p>
+    @if (Model.Lotes.Count == 0)
+    {
+        <p class="mb-0">Todavía no hay ningún lote. Exporta clientes o actividades en el paso 1.</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr><th>Lote</th><th>Tipo</th><th>Generado</th><th class="text-end">Registros</th><th>Usuario</th><th>Fichero</th><th></th></tr>
+                </thead>
+                <tbody>
+                @foreach (var l in Model.Lotes)
+                {
+                    var existe = Model.FicheroExiste.GetValueOrDefault(l.Codigo);
+                    <tr>
+                        <td class="fw-semibold text-nowrap">@l.Codigo</td>
+                        <td>@(l.Tipo == GenteFit.Datos.TipoLote.CLIENTES ? "Clientes" : "Actividades")</td>
+                        <td class="text-nowrap">@l.FechaGeneracion.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td class="text-end">@l.NumRegistros</td>
+                        <td>@l.Usuario.NombreUsuario</td>
+                        <td class="small text-break"><code>@System.IO.Path.GetFileName(l.RutaFichero)</code></td>
+                        <td class="text-end">
+                            @if (existe)
+                            {
+                                <a asp-action="Cargar" asp-route-id="@l.Codigo" class="btn btn-sm btn-outline-primary text-nowrap">Cargar en Odoo</a>
+                            }
+                            else
+                            {
+                                <span class="badge text-bg-secondary">Sin fichero</span>
+                            }
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+</div></div>
