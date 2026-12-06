@@ -216,7 +216,3 @@ Las de Python usan un Odoo simulado, así que no hace falta tenerlo levantado. C
 ## Autor
 
 **Argos Anton Panchón**
-
-## Uso de IA
-
-Hemos usado IA generativa como apoyo para revisar código, documentar y en partes de la implementación, siempre revisando y probando lo que proponía. Nada de lo que hay aquí se ha dado por bueno sin compilarlo, probarlo y entenderlo.
