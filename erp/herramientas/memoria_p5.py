@@ -23,7 +23,7 @@ TITULO = "Implementación del ERP Odoo para GenteFit"
 NOMBRE = "producto5(P59)_AntonPanchon_Argos"
 cap = lambda n: next(CAP.glob(f"{n:02d}_*.png"))
 
-d = Documento(BASE, f"Argos Anton Panchón · ArgosDev · Producto 5: {TITULO}", titulo_meta="Producto 5 · " + TITULO)
+d = Documento(BASE, f"Argos Anton Panchón · DevNet · Producto 5: {TITULO}", titulo_meta="Producto 5 · " + TITULO)
 d.portada("Producto 5", TITULO,
           "Funcionalidades iniciales y complementarias: estructura propia, usuarios y roles, fiscalidad y logística",
           [("Consultora", "Montserrat Mir Porcel"), ("Aula", "P59"), ("Semestre", "2026-1"), ("Entrega", a.fecha),
@@ -527,8 +527,8 @@ d.p("He usado un asistente de IA (Claude, de Anthropic) como apoyo para escribir
 d.guardar(OUT / f"{NOMBRE}.docx")
 
 # ================================================================== documento del vídeo
-v = Documento(BASE, f"Argos Anton Panchón · ArgosDev · Producto 5: vídeo demostrativo", titulo_meta="Producto 5 · Vídeo demostrativo")
-v.encabezado_simple("Producto 5 · Vídeo demostrativo", TITULO, ["FP.452 · Aula P59 · ArgosDev · Argos Anton Panchón",
+v = Documento(BASE, f"Argos Anton Panchón · DevNet · Producto 5: vídeo demostrativo", titulo_meta="Producto 5 · Vídeo demostrativo")
+v.encabezado_simple("Producto 5 · Vídeo demostrativo", TITULO, ["FP.452 · Aula P59 · DevNet · Argos Anton Panchón",
                                                                  f"Consultora: Montserrat Mir Porcel · Entrega: {a.fecha}"])
 v.p(f"**Enlace al vídeo:** [{a.video}]({a.video})")
 v.p("El enlace tiene acceso restringido: solo pueden verlo las personas que lo tienen. El vídeo se ha grabado directamente "
@@ -544,8 +544,8 @@ v.tabla(["Minuto", "Qué se ve"], [[m.replace(":", ":", 1), t] for m, t in capit
 v.guardar(OUT / "producto5VideoDemo(P59)_AntonPanchon_Argos.docx")
 
 # ================================================================== documento de enlaces
-e = Documento(BASE, f"Argos Anton Panchón · ArgosDev · Producto 5: enlaces", titulo_meta="Producto 5 · Enlaces")
-e.encabezado_simple("Producto 5 · Enlaces", TITULO, ["FP.452 · Aula P59 · ArgosDev · Argos Anton Panchón"])
+e = Documento(BASE, f"Argos Anton Panchón · DevNet · Producto 5: enlaces", titulo_meta="Producto 5 · Enlaces")
+e.encabezado_simple("Producto 5 · Enlaces", TITULO, ["FP.452 · Aula P59 · DevNet · Argos Anton Panchón"])
 e.tabla(["Qué", "Enlace", "Notas"], [
     ["Vídeo explicativo", f"[{a.video}]({a.video})", "Acceso restringido"],
     ["Código (carpeta erp/)", f"[{a.repo}]({a.repo})", "Módulo, scripts, instalador y generadores"],

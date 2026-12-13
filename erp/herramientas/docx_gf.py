@@ -94,7 +94,7 @@ class Documento:
         self.cuerpo.append(f"<w:p><w:pPr>{extra}{ppr}</w:pPr>{contenido}</w:p>")
 
     # ---------- API ----------
-    def portada(self, producto, titulo, subtitulo, datos, grupo="ArgosDev"):
+    def portada(self, producto, titulo, subtitulo, datos, grupo="DevNet"):
         self._p(_run("Universitat Oberta de Catalunya", color=GRIS, sz=22), after=0, before=1200)
         self._p(_run("FP.452 (P) Técnicas de persistencia de datos con .NET y apps ERP", color=GRIS, sz=22), after=0)
         self._p("", after=600)

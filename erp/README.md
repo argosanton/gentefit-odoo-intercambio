@@ -10,7 +10,7 @@
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
 ![Pruebas](https://img.shields.io/badge/pruebas-12_de_12-2E7D32)
 
-FP.452 · UOC 2026-1 · Aula P59 · **ArgosDev** · Argos Anton Panchón
+FP.452 · UOC 2026-1 · Aula P59 · **DevNet** · Argos Anton Panchón
 
 </div>
 

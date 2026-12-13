@@ -53,6 +53,8 @@ from odoo.tools import file_open
 with file_open("gentefit_erp/static/img/logo_gentefit.png", "rb") as f:
     empresa.logo = base64.b64encode(f.read())
 empresa.external_report_layout_id = env.ref("web.external_layout_standard")
+# wkhtmltopdf corre dentro del contenedor: tiene que pedir el CSS a Odoo por su puerto interno, no por el 8070
+env["ir.config_parameter"].sudo().set_param("report.url", "http://localhost:8069")
 
 # ---------- 2. Centros, salas y actividades ----------
 centros = [uno("centro_%d" % i, "gentefit.centro", {"codigo": c, "name": n, "direccion": d}) for i, (c, n, d) in enumerate(

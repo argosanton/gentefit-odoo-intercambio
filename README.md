@@ -218,4 +218,4 @@ Las de Python usan un Odoo simulado, así que no hace falta tenerlo levantado. C
 
 ## Autor
 
-**Argos Anton Panchón** · ArgosDev · FP.452, UOC 2026-1
+**Argos Anton Panchón** · DevNet · FP.452, UOC 2026-1

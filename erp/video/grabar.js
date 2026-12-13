@@ -170,7 +170,8 @@ const rpc = async (model, method, args, kwargs = {}) => {
     await ir('/odoo/action-550/1');
     await decir('Informe para la AEAT: modelo 303 del cuarto trimestre. IVA devengado menos deducible: 165,58 euros.');
     await foto('21_modelo_303');
-    await page.locator('.o_form_view').evaluate(e => { const s = e.closest('.o_content') || e; s.scrollTop = 500; });
+    // Se baja hasta las casillas buscando el contenedor que de verdad tiene scroll (cambia según la vista)
+    await page.evaluate(() => { const el = [...document.querySelectorAll('.o_action_manager *')].find(e => e.scrollHeight > e.clientHeight + 50 && /auto|scroll/.test(getComputedStyle(e).overflowY)); if (el) el.scrollTop = 650; });
     await espera(2); await foto('22_modelo_303_casillas');
   });
   await paso('12_analisis_cliente', async () => {
