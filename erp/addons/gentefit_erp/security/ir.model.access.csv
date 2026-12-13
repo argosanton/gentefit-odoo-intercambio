@@ -1,0 +1,21 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+a_centro_monitor,centro monitor,model_gentefit_centro,grupo_monitor,1,0,0,0
+a_centro_recepcion,centro recepcion,model_gentefit_centro,grupo_recepcion,1,0,0,0
+a_centro_encargado,centro encargado,model_gentefit_centro,grupo_encargado,1,1,1,0
+a_centro_direccion,centro direccion,model_gentefit_centro,grupo_direccion,1,1,1,1
+a_sala_monitor,sala monitor,model_gentefit_sala,grupo_monitor,1,0,0,0
+a_sala_recepcion,sala recepcion,model_gentefit_sala,grupo_recepcion,1,0,0,0
+a_sala_encargado,sala encargado,model_gentefit_sala,grupo_encargado,1,1,1,0
+a_sala_direccion,sala direccion,model_gentefit_sala,grupo_direccion,1,1,1,1
+a_actividad_monitor,actividad monitor,model_gentefit_actividad,grupo_monitor,1,0,0,0
+a_actividad_recepcion,actividad recepcion,model_gentefit_actividad,grupo_recepcion,1,0,0,0
+a_actividad_encargado,actividad encargado,model_gentefit_actividad,grupo_encargado,1,1,1,0
+a_actividad_direccion,actividad direccion,model_gentefit_actividad,grupo_direccion,1,1,1,1
+a_sesion_monitor,sesion monitor,model_gentefit_sesion,grupo_monitor,1,0,0,0
+a_sesion_recepcion,sesion recepcion,model_gentefit_sesion,grupo_recepcion,1,0,0,0
+a_sesion_encargado,sesion encargado,model_gentefit_sesion,grupo_encargado,1,1,1,0
+a_sesion_direccion,sesion direccion,model_gentefit_sesion,grupo_direccion,1,1,1,1
+a_reserva_monitor,reserva monitor,model_gentefit_reserva,grupo_monitor,1,0,0,0
+a_reserva_recepcion,reserva recepcion,model_gentefit_reserva,grupo_recepcion,1,1,1,0
+a_reserva_encargado,reserva encargado,model_gentefit_reserva,grupo_encargado,1,1,1,0
+a_reserva_direccion,reserva direccion,model_gentefit_reserva,grupo_direccion,1,1,1,1

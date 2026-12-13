@@ -1,0 +1,27 @@
+# Odoo del Producto 5. Va aparte del P4 (otro nombre, otro puerto y otros volúmenes) para no tocarlo.
+# Las contraseñas "odoo" de PostgreSQL son solo de desarrollo local.
+name: gentefit-p5
+services:
+  db:
+    image: postgres:16
+    environment: {POSTGRES_DB: postgres, POSTGRES_USER: odoo, POSTGRES_PASSWORD: odoo}
+    volumes: [db-data:/var/lib/postgresql/data]
+  odoo:
+    image: odoo:18
+    depends_on: [db]
+    ports: ["127.0.0.1:${ODOO_PORT:-8070}:8069"]   # solo accesible desde este ordenador
+    environment: {HOST: db, USER: odoo, PASSWORD: odoo}
+    volumes:
+      - odoo-data:/var/lib/odoo
+      - ./addons/gentefit_erp:/mnt/extra-addons/gentefit_erp:ro
+      - ./addons/oca/account_financial_report:/mnt/extra-addons/account_financial_report:ro
+      - ./addons/oca/account_tax_balance:/mnt/extra-addons/account_tax_balance:ro
+      - ./addons/oca/date_range:/mnt/extra-addons/date_range:ro
+      - ./addons/oca/report_xlsx:/mnt/extra-addons/report_xlsx:ro
+      - ./addons/oca/account_fiscal_year:/mnt/extra-addons/account_fiscal_year:ro
+      - ./addons/oca/account_fiscal_year_closing:/mnt/extra-addons/account_fiscal_year_closing:ro
+      - ./addons/oca/l10n_es_aeat:/mnt/extra-addons/l10n_es_aeat:ro
+      - ./addons/oca/l10n_es_aeat_mod303:/mnt/extra-addons/l10n_es_aeat_mod303:ro
+volumes:
+  db-data:
+  odoo-data:

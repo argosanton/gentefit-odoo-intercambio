@@ -1,0 +1,6 @@
+.env
+descargas_oca/
+__pycache__/
+video_bruto/
+node_modules/
+.DS_Store

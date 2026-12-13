@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="cat_cli" model="res.partner.category"><field name="name">Cliente</field></record>
+    <record id="cat_cli_1" model="res.partner.category"><field name="name">Socio</field><field name="parent_id" ref="cat_cli"/></record>
+    <record id="cat_cli_2" model="res.partner.category"><field name="name">Empresa colaboradora</field><field name="parent_id" ref="cat_cli"/></record>
+    <record id="cat_cli_3" model="res.partner.category"><field name="name">Usuario puntual</field><field name="parent_id" ref="cat_cli"/></record>
+    <record id="cat_pro" model="res.partner.category"><field name="name">Proveedor</field></record>
+    <record id="cat_pro_1" model="res.partner.category"><field name="name">Suplementación</field><field name="parent_id" ref="cat_pro"/></record>
+    <record id="cat_pro_2" model="res.partner.category"><field name="name">Equipamiento</field><field name="parent_id" ref="cat_pro"/></record>
+    <record id="cat_pro_3" model="res.partner.category"><field name="name">Servicios</field><field name="parent_id" ref="cat_pro"/></record>
+    <record id="pc_raiz" model="product.category"><field name="name">GenteFit</field></record>
+    <record id="pc_sup" model="product.category"><field name="name">Suplementación</field><field name="parent_id" ref="pc_raiz"/></record>
+    <record id="pc_sup_1" model="product.category"><field name="name">Proteínas</field><field name="parent_id" ref="pc_sup"/></record>
+    <record id="pc_sup_2" model="product.category"><field name="name">Bebidas</field><field name="parent_id" ref="pc_sup"/></record>
+    <record id="pc_acc" model="product.category"><field name="name">Accesorios</field><field name="parent_id" ref="pc_raiz"/></record>
+    <record id="pc_acc_1" model="product.category"><field name="name">Textil</field><field name="parent_id" ref="pc_acc"/></record>
+    <record id="pc_acc_2" model="product.category"><field name="name">Entrenamiento</field><field name="parent_id" ref="pc_acc"/></record>
+    <record id="pc_equ" model="product.category"><field name="name">Equipamiento de sala</field><field name="parent_id" ref="pc_raiz"/></record>
+    <record id="pc_equ_1" model="product.category"><field name="name">Material de fitness</field><field name="parent_id" ref="pc_equ"/></record>
+    <record id="pc_ser" model="product.category"><field name="name">Servicios</field><field name="parent_id" ref="pc_raiz"/></record>
+    <record id="pc_ser_1" model="product.category"><field name="name">Cuotas</field><field name="parent_id" ref="pc_ser"/></record>
+    <record id="pc_ser_2" model="product.category"><field name="name">Clases sueltas</field><field name="parent_id" ref="pc_ser"/></record>
+</odoo>

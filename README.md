@@ -28,6 +28,8 @@ GenteFit es una cooperativa de centros deportivos. Tiene una aplicación web par
 - Todo pasa por **ficheros XML**, y la parte de Odoo la hacen **scripts de Python con XML-RPC**.
 - Se puede hacer **desde la consola** (menú de Python y Demo de .NET) y **desde la web**, con la misma lógica por detrás.
 
+> **Producto 5 · Odoo como ERP de la cooperativa.** La carpeta [`erp/`](erp/README.md) instala con un comando un Odoo 18 configurado para GenteFit: módulo propio de centros, salas, sesiones y reservas, usuarios con roles, contabilidad española con cierres y modelo 303, y logística con tres escenarios. Usa los mismos códigos (`GF-ACT-000N`, DNI en «Referencia») que este intercambio.
+
 ## Cómo viajan los datos
 
 ```mermaid
@@ -199,6 +201,7 @@ GenteFit/
 │   ├── conexion_odoo.py      Conexión, configuración y errores
 │   ├── tests/                15 pruebas con Odoo simulado (mock)
 │   └── pruebas/              XML de prueba: mal formado, XXE…
+├── erp/                      Producto 5: Odoo 18 como ERP (módulo gentefit_erp, OCA, scripts, instalador)
 ├── xml/entrada/              Ficheros para importar (sí van a Git)
 ├── xml/salida/               Exportaciones (fuera de Git)
 └── docs/                     Manuales, guías técnicas y capturas
@@ -215,4 +218,4 @@ Las de Python usan un Odoo simulado, así que no hace falta tenerlo levantado. C
 
 ## Autor
 
-**Argos Anton**
+**Argos Anton Panchón** · ArgosDev · FP.452, UOC 2026-1

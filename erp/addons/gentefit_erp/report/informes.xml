@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tres listados en PDF. QWeb es el lenguaje de plantillas de Odoo: t-foreach repite la fila. -->
+<odoo>
+    <record id="informe_clientes" model="ir.actions.report">
+        <field name="name">Listado de clientes</field>
+        <field name="model">res.partner</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">gentefit_erp.doc_clientes</field>
+        <field name="binding_model_id" ref="base.model_res_partner"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="informe_proveedores" model="ir.actions.report">
+        <field name="name">Listado de proveedores</field>
+        <field name="model">res.partner</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">gentefit_erp.doc_proveedores</field>
+        <field name="binding_model_id" ref="base.model_res_partner"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="informe_reponer" model="ir.actions.report">
+        <field name="name">Productos a reponer</field>
+        <field name="model">product.product</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">gentefit_erp.doc_reponer</field>
+        <field name="binding_model_id" ref="product.model_product_product"/>
+        <field name="binding_type">report</field>
+    </record>
+    <template id="tabla_contactos">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <h2 t-out="titulo"/>
+                    <table class="table table-sm">
+                        <thead><tr><th>Nombre</th><th>NIF/DNI</th><th>Población</th><th>Correo</th><th>Categorías</th></tr></thead>
+                        <tbody>
+                            <tr t-foreach="docs.sorted('name')" t-as="c">
+                                <td t-out="c.name"/><td t-out="c.vat or c.ref or ''"/><td t-out="c.city or ''"/>
+                                <td t-out="c.email or ''"/><td t-out="', '.join(c.category_id.mapped('name'))"/>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p>Total: <t t-out="len(docs)"/></p>
+                </div>
+            </t>
+        </t>
+    </template>
+    <template id="doc_clientes">
+        <t t-set="titulo" t-value="'Listado de clientes'"/><t t-call="gentefit_erp.tabla_contactos"/>
+    </template>
+    <template id="doc_proveedores">
+        <t t-set="titulo" t-value="'Listado de proveedores'"/><t t-call="gentefit_erp.tabla_contactos"/>
+    </template>
+    <template id="doc_reponer">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <h2>Productos a reponer</h2>
+                    <table class="table table-sm">
+                        <thead><tr><th>Referencia</th><th>Producto</th><th>En almacén</th><th>Previsto</th><th>Mínimo</th><th>A pedir</th><th>Proveedor</th></tr></thead>
+                        <tbody>
+                            <tr t-foreach="docs.filtered(lambda p: p.por_reponer > 0)" t-as="p">
+                                <td t-out="p.default_code"/><td t-out="p.name"/><td t-out="p.qty_available"/>
+                                <td t-out="p.virtual_available"/><td t-out="p.stock_minimo"/><td t-out="p.por_reponer"/>
+                                <td t-out="p.seller_ids[:1].partner_id.name or ''"/>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

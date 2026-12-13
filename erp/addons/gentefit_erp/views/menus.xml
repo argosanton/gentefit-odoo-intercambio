@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="m_raiz" name="GenteFit" sequence="1" groups="grupo_recepcion,grupo_monitor"/>
+    <menuitem id="m_sesiones" parent="m_raiz" name="Sesiones" action="a_sesiones" sequence="10"/>
+    <menuitem id="m_reservas" parent="m_raiz" name="Reservas" action="a_reservas" sequence="20" groups="grupo_recepcion"/>
+    <menuitem id="m_socios" parent="m_raiz" name="Socios" action="a_socios" sequence="30" groups="grupo_recepcion"/>
+    <menuitem id="m_config" parent="m_raiz" name="Configuración" sequence="90" groups="grupo_encargado"/>
+    <menuitem id="m_actividades" parent="m_config" action="a_actividades"/>
+    <menuitem id="m_centros" parent="m_config" action="a_centros"/>
+    <menuitem id="m_salas" parent="m_config" action="a_salas"/>
+    <menuitem id="m_informes" parent="m_raiz" name="Informes" sequence="80" groups="grupo_encargado"/>
+    <menuitem id="m_reponer" parent="m_informes" action="a_reponer"/>
+    <menuitem id="m_bloqueo" parent="account.menu_finance_entries" name="Cierre de periodos" action="a_bloqueo" groups="account.group_account_manager" sequence="90"/>
+</odoo>
