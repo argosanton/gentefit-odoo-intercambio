@@ -131,10 +131,14 @@ public class ReservasController : Controller
 
             return RedirectToAction(nameof(Index), new { idCliente = id.Value });
         }
+        // Los errores de negocio de GenteFit (E-01 reserva duplicada, E-02 sesión no disponible)
+        // se avisan en pantalla. Los técnicos (BaseDatosException) no se tapan con un mensaje:
+        // siguen hacia los filtros de error, como el aviso 503 si cae la base de datos.
         catch (Exception ex) when (
             ex is InvalidOperationException ||
             ex is KeyNotFoundException ||
-            ex is ArgumentException)
+            ex is ArgumentException ||
+            (ex is GenteFitException && ex is not BaseDatosException))
         {
             TempData["Error"] = ex.Message;
             return RedirectToAction(nameof(Disponibles), new { idCliente = id.Value });
@@ -182,11 +186,14 @@ public class ReservasController : Controller
     // Ficha de una sesión: plazas ocupadas, libres y quién está en lista de espera.
     public IActionResult Estado(int id)
     {
-        var estado = _servicio.VerEstadoSesion(id);
-
-        if (estado == null)
+        // El servicio nunca devuelve null: si la sesión no existe lanza E-02
+        try
+        {
+            return View(_servicio.VerEstadoSesion(id));
+        }
+        catch (SesionNoDisponibleException)
+        {
             return NotFound();
-
-        return View(estado);
+        }
     }
 }
